@@ -1,73 +1,112 @@
-# 🔍 Fake News Detector with Source Credibility Scoring
+# Fake News Detector
 
-An AI-powered web application that detects fake news using BERT (Bidirectional Encoder Representations from Transformers) and evaluates source credibility.
+Fake News Detector is an AI-powered web application that classifies news text as fake or real and adds a source credibility score for the submitted URL.
 
-## 🚀 Features
+The project combines a FastAPI backend, a BERT sequence classification model, and a React/Vite frontend.
 
-- **AI-Powered Detection** — Fine-tuned BERT model trained on LIAR dataset
-- **Probability Scores** — Shows fake/real percentage for each statement
-- **Source Credibility Scoring** — Evaluates news source URLs (0-100 score)
-- **Beautiful UI** — Modern glassmorphism React frontend
-- **REST API** — FastAPI backend with Swagger documentation
+## Highlights
 
-## 🛠️ Tech Stack
+- BERT-based fake/real news classification.
+- Fake and real probability scores returned by the API.
+- Source credibility scoring based on domain reputation, HTTPS usage, and domain type.
+- React frontend for submitting a news statement and optional source URL.
+- FastAPI backend with CORS support.
+- Dataset and notebooks included for exploration and model training.
 
-| Layer | Technology |
-|-------|-----------|
-| AI Model | BERT (bert-base-uncased) |
-| Backend | FastAPI + Python |
-| Frontend | React + Vite |
-| Dataset | LIAR Dataset (10,240 samples) |
-| Training | Google Colab (T4 GPU) |
+## Tech Stack
 
-## 📁 Project Structure
-```
+| Area | Tools |
+| --- | --- |
+| AI model | BERT, Transformers, PyTorch |
+| Backend | FastAPI, Pydantic, Uvicorn |
+| Frontend | React, Vite |
+| Data and training | pandas, scikit-learn, Jupyter notebooks |
+
+## Project Structure
+
+```text
 fake-news-detector/
 ├── backend/
-│   ├── model/          # Trained BERT model
-│   ├── api.py          # FastAPI server
-│   └── credibility.py  # Source credibility engine
+│   ├── api.py              # FastAPI prediction and credibility routes
+│   ├── credibility.py      # Source credibility scoring logic
+│   └── model/              # Expected local BERT model directory
+├── dataset/                # LIAR-style train, test, validation, and cleaned data
 ├── frontend/
-│   └── src/
-│       └── App.jsx     # React UI
-├── dataset/
-│   └── clean_train.csv
-└── notebooks/
-    └── explore_data.ipynb
+│   ├── src/App.jsx         # React UI
+│   └── package.json
+├── notebooks/              # Data exploration and training notebooks
+├── requirements.txt
+└── README.md
 ```
 
-## ⚙️ How to Run
+## Backend Setup
 
-### Backend
+```bash
+git clone https://github.com/rs9313399-dot/fake-news-detector.git
+cd fake-news-detector
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+For macOS/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Make sure the trained BERT model files are available in:
+
+```text
+backend/model/
+```
+
+Run the API:
+
 ```bash
 cd backend
 uvicorn api:app --reload
 ```
 
-### Frontend
+The backend runs at:
+
+```text
+http://127.0.0.1:8000
+```
+
+API documentation is available at:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## Frontend Setup
+
+Open a second terminal:
+
 ```bash
-cd frontend
+cd fake-news-detector/frontend
+npm install
 npm run dev
 ```
 
-## 📊 Model Performance
+The frontend will print the local Vite URL in the terminal.
 
-- **Dataset:** LIAR Dataset
-- **Training Samples:** 8,192
-- **Validation Samples:** 2,048
-- **Validation Accuracy:** ~62%
-- **Model:** BERT fine-tuned for binary classification
+## API Endpoints
 
-## 🌐 API Endpoints
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/` | API health message |
+| `POST` | `/predict` | Classify submitted news text |
+| `POST` | `/credibility` | Score submitted source URL |
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/predict` | Detect fake/real news |
-| POST | `/credibility` | Get source credibility score |
-| GET | `/docs` | Swagger API documentation |
+## Model Notes
 
-## 👨‍💻 Developer
+- The backend expects a locally available Hugging Face model directory at `backend/model/`.
+- The credibility score is a heuristic helper, not a replacement for editorial verification.
+- Model quality depends on training data, preprocessing, and fine-tuning configuration.
 
-**Ratnesh Singh**
-B.Tech Computer Science
-Bhilai Institute of Technology, Raipur
+## Author
+
+Built by [Ratnesh Singh](https://github.com/rs9313399-dot).
+
